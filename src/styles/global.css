@@ -1,0 +1,174 @@
+@font-face {
+  font-family: LabSerif;
+  src: url('/fonts/lab-serif.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #162e49;
+  --text: #303b45;
+  --muted: #596574;
+  --link: #214f78;
+  --accent: #8e352f;
+  --line: #d7dce1;
+  --paper: #fff;
+  --tint: #f4f6f8;
+  --serif: Georgia, 'Times New Roman', LabSerif, 'Songti SC', STSong, SimSun, serif;
+  --header: 80px;
+  --pad: clamp(20px, 5vw, 90px);
+  --section: clamp(36px, 3.5vw, 52px);
+  font-family: Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 25px);
+}
+
+* { box-sizing: border-box }
+body, p, h1, h2, h3, figure, ul, dl, dd { margin: 0 }
+body { display: flex; flex-direction: column; min-height: 100vh }
+main { flex: 1; outline: none; overflow-wrap: anywhere }
+[hidden] { display: none !important }
+a { color: inherit; text-decoration: none; text-underline-offset: .22em }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+a:hover, button:hover { color: var(--accent) }
+button, select, input { font: inherit; color: inherit }
+button { background: none; border: none; padding: 0 }
+button, select { cursor: pointer }
+img, svg { display: block; max-width: 100% }
+svg { flex: none }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance }
+h1, h2 { font-family: var(--serif); font-weight: 700 }
+h1 { font-size: clamp(2rem, 3vw, 2.6rem) }
+h2 { font-size: clamp(1.45rem, 2vw, 1.75rem) }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
+::selection { background: #d8e4f1; color: #102438 }
+.wrap { width: min(1176px, 100% - var(--pad) * 2); margin-inline: auto }
+.skip { position: fixed; z-index: 20; left: 10px; top: -200px; background: white; padding: 10px 20px }
+.skip:focus { top: 10px }
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-top: 4px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner, .identity, #navigation, #language, .foot-inner, .foot-inner > a, .inline-link {
+  display: flex;
+  align-items: center;
+}
+.mast-inner { min-height: var(--header); gap: clamp(20px, 2.6vw, 38px) }
+.identity { gap: 20px; margin-right: auto }
+.wordmark { font: bold 33px/1 var(--serif); letter-spacing: -.045em; white-space: nowrap }
+.institution { font-size: 13px; line-height: 1.55; border-left: 1px solid #bdc5cd; padding-left: 19px; color: var(--muted) }
+.institution strong { display: block; font-size: 15px; color: var(--ink); letter-spacing: .06em }
+.institution:lang(en) { font-size: 12px }
+.institution:lang(en) strong { letter-spacing: 0 }
+#navigation { gap: clamp(20px, 2.4vw, 38px) }
+#navigation a {
+  display: flex;
+  align-items: center;
+  height: var(--header);
+  position: relative;
+  white-space: nowrap;
+  font-size: 16px;
+  letter-spacing: .025em;
+}
+#navigation a[aria-current] { font-weight: 600; color: var(--accent) }
+#navigation a[aria-current]::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background: currentColor;
+  inset: auto 0 -1px;
+}
+#language { gap: clamp(20px, 2.6vw, 38px); font-size: 15px; min-height: 44px; white-space: nowrap }
+#language:lang(en) { font: 17px/1.5 var(--serif) }
+#language::before { content: ''; width: 1px; height: 18px; background: #bdc5cd }
+#menu { width: 40px; height: 44px; place-items: center; display: grid }
+#menu[aria-expanded="false"] svg:last-child, #menu[aria-expanded="true"] svg:first-child { display: none }
+
+.page { padding-block: var(--section) clamp(62px, 7vw, 96px) }
+.page-heading { margin-bottom: clamp(24px, 2.4vw, 34px) }
+.inline-link, .button {
+  width: fit-content;
+  gap: 8px;
+  color: var(--link);
+  font-size: 15px;
+  min-height: 42px;
+}
+.inline-link:hover, .button:hover, .foot-inner a:hover { color: var(--accent); text-decoration: underline }
+footer { border-top: 1px solid var(--line); background: var(--tint); color: var(--muted) }
+.foot-inner { padding-block: 28px; gap: 22px 44px; font-size: 14px }
+.foot-inner div { margin-right: auto }
+.foot-inner a { color: var(--link) }
+.foot-inner > a { min-height: 40px; gap: 8px }
+.foot-name { font: 700 17px var(--serif) }
+
+@media (max-width: 1230px) {
+  .identity { gap: 14px }
+  .institution { padding-left: 14px }
+  .institution:lang(en) span { display: none }
+  .institution:lang(en) strong { max-width: 145px; line-height: 1.3 }
+  #navigation { gap: 22px }
+  #navigation a { font-size: 15px }
+  .mast-inner, #language { gap: 20px }
+}
+@media (max-width: 1100px) {
+  :root { --pad: 4vw }
+  .institution:lang(en) { display: none }
+}
+@media (max-width: 960px) {
+  :root { --header: 64px; --pad: max(20px, 5vw) }
+  .mast-inner { gap: 14px; flex-wrap: wrap }
+  .masthead:has(#menu[hidden]) { position: static }
+  .wordmark { font-size: 28px }
+  .institution { font-size: 12px; line-height: 1.42 }
+  .institution strong { font-size: 14px }
+  #language, #language:lang(en) { font-size: 15px }
+  #language::before { display: none }
+  #menu { order: 1; margin-right: -9px }
+  #navigation {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    gap: 0 20px;
+    padding-bottom: 16px;
+  }
+  #menu:not([hidden]) + #navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--paper);
+    padding: 10px var(--pad) 20px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 18px #14273e12;
+    overflow: auto;
+    max-height: calc(100dvh - var(--header) - 4px);
+  }
+  #navigation a { height: 50px; border-top: 1px solid var(--line) }
+  #navigation a[aria-current]::after { display: none }
+  .foot-inner { flex-wrap: wrap; gap: 8px 22px; justify-content: space-between }
+  .foot-inner div { flex-basis: 100% }
+}
+@media (max-width: 960px) and (scripting: enabled) {
+  #menu[hidden] + #navigation { display: none }
+}
+@media (max-width: 520px) {
+  :root { --section: 28px }
+  .institution { display: none }
+  .foot-inner { font-size: 13px; padding-block: 20px }
+}
+@media print {
+  :root { --pad: 0; --header: 0px }
+  .masthead { position: static; padding-block: 10px; border-top: 0 }
+  .masthead #menu, .masthead #navigation, #language, footer, button, .skip { display: none }
+  .page { padding: 16px 0 }
+  h1, h2, h3 { break-after: avoid }
+  figure, article, .person { break-inside: avoid }
+}

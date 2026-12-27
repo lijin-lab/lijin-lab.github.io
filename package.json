@@ -1,0 +1,26 @@
+{
+  "name": "li-lab-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pages:build": "node scripts/pages.mjs",
+    "update": "node scripts/update.mjs",
+    "pages:deploy": "npm run update",
+    "check": "astro check",
+    "roster": "node --experimental-strip-types scripts/roster.mjs",
+    "test": "node --experimental-strip-types --test scripts/roster.test.mjs",
+    "verify": "npm test && npm run check && npm run build && node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.3",
+    "astro": "7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

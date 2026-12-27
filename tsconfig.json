@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "exclude": ["dist", "output", ".playwright-cli"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@data/*": ["src/data/*"]
+    }
+  }
+}
