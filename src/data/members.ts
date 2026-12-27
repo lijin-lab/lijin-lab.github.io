@@ -6,12 +6,13 @@ import gsn from '../assets/images/members/gsn.jpg';
 import czx from '../assets/images/members/czx.jpg';
 import cm from '../assets/images/members/cm.jpg';
 import masters from './masters.json';
-import { chinaMonth, comparePinyin, masterStatus, type Group, type Study } from '../lib/roster';
+import { chinaMonth, masterStatus, type Group, type Study } from '../lib/roster';
+import { compareNames, type MemberName } from '../lib/member-order';
 
 export type Member = {
   slug: string;
   group: Group;
-  name: Text;
+  name: MemberName;
   role: Text;
   study?: Study;
   graduated?: number;
@@ -30,15 +31,15 @@ const portraits = import.meta.glob<ImageMetadata>('../assets/images/members/*.{p
 export const rosterMonth = chinaMonth();
 
 type MasterRecord = Study & Pick<Member, 'slug' | 'focus' | 'destination' | 'photoPosition' | 'photoZoom'> &
-  Text & { photo?: string };
+  MemberName & { photo?: string };
 
 function master(record: MasterRecord): Member {
-  const { zh, en, slug, entryYear, graduation, focus, destination, photoPosition, photoZoom } = record;
+  const { zh, en, initials, slug, entryYear, graduation, focus, destination, photoPosition, photoZoom } = record;
   const study = { entryYear, graduation };
   const photo = record.photo ? portraits['../assets/images/members/' + record.photo] : undefined;
   if (record.photo && !photo) throw new Error(zh + ' 的照片不存在 ' + record.photo);
   return {
-    name: { zh, en }, slug, photo, photoPosition, photoZoom, study, focus, destination,
+    name: { zh, en, initials }, slug, photo, photoPosition, photoZoom, study, focus, destination,
     ...masterStatus(study, rosterMonth),
   };
 }
@@ -144,7 +145,7 @@ const records: Member[] = [
 ];
 
 export function byName(a: Member, b: Member) {
-  return comparePinyin(a.name.en, b.name.en);
+  return compareNames(a.name, b.name);
 }
 
 export const members = records.sort(byName);

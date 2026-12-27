@@ -1,17 +1,5 @@
 import type { Lang, Text } from './site';
 
-// Names are recorded in given-name-first order. Use the supplied spelling
-// for surnames with multiple readings, e.g. 解 (Xie).
-export function surnameFirst(pinyin: string) {
-  const parts = pinyin.trim().split(/\s+/);
-  return [parts.pop(), ...parts].join(' ');
-}
-
-const collator = new Intl.Collator('en', { sensitivity: 'base' });
-export function comparePinyin(a: string, b: string) {
-  return collator.compare(surnameFirst(a), surnameFirst(b));
-}
-
 export const groups = [
   { id: 'faculty', zh: '教师', en: 'Faculty' },
   { id: 'phd', zh: '博士研究生', en: 'PhD students' },

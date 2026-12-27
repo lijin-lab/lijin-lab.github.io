@@ -1,12 +1,26 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { academicYear, chinaMonth, comparePinyin, masterStatus, summary } from '../src/lib/roster.ts';
+import { academicYear, chinaMonth, masterStatus, summary } from '../src/lib/roster.ts';
+import { compareNames, nameInitials } from '../src/lib/member-order.ts';
 
-test('按姓氏拼音排序，同姓再按名字排序，沿用多音字姓氏的实际拼法', () => {
-  const names = ['Chenfei Xu', 'Xinyi Xie', 'Linxin Xie', 'Peijie Hua', 'Fei Ma', 'Jiaying Zhang'];
-  assert.deepEqual(names.sort(comparePinyin), [
-    'Peijie Hua', 'Fei Ma', 'Linxin Xie', 'Xinyi Xie', 'Chenfei Xu', 'Jiaying Zhang',
+test('逐字比较中文姓名的拼音首字母，包含多音姓和第三个字', () => {
+  const names = [
+    { zh: '蔡幸君', en: 'Xingjun Cai' }, { zh: '陈建', en: 'Jian Chen' },
+    { zh: '解林鑫', en: 'Linxin Xie' }, { zh: '胥辰斐', en: 'Chenfei Xu' },
+    { zh: '张佳莹', en: 'Jiaying Zhang' }, { zh: '张佳乐', en: 'Jiale Zhang' },
+  ];
+  assert.deepEqual(names.sort(compareNames).map(n => [n.zh, nameInitials(n)]), [
+    ['陈建', 'CJ'], ['蔡幸君', 'CXJ'], ['胥辰斐', 'XCF'],
+    ['解林鑫', 'XLX'], ['张佳乐', 'ZJL'], ['张佳莹', 'ZJY'],
   ]);
+});
+
+test('缩写相同再比较姓和名的全拼，特殊读音可单独指定', () => {
+  const chen = { zh: '陈建', en: 'Jian Chen' };
+  const cai = { zh: '蔡杰', en: 'Jie Cai' };
+  const jun = { zh: '陈军', en: 'Jun Chen' };
+  assert.deepEqual([jun, chen, cai].sort(compareNames), [cai, chen, jun]);
+  assert.equal(nameInitials({ zh: '乐宁', en: 'Ning Yue', initials: 'yn' }), 'YN');
 });
 
 test('北京时间进入九月才升年级，元旦不变', () => {

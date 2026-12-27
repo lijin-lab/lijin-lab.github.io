@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { academicYear, chinaMonth, comparePinyin, groups, masterStatus } from '../src/lib/roster.ts';
+import { academicYear, chinaMonth, groups, masterStatus } from '../src/lib/roster.ts';
+import { compareNames } from '../src/lib/member-order.ts';
 
 const month = process.argv[2] ?? chinaMonth();
 if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('请输入 YYYY-MM 格式的月份，例如 2027-09');
@@ -13,7 +14,7 @@ const roster = students.map(record => {
 const start = academicYear(month);
 console.log(`硕士名册预览　${month}　${start}–${start + 1} 学年`);
 for (const group of groups) {
-  const list = roster.filter(person => person.group === group.id).sort((a, b) => comparePinyin(a.en, b.en));
+  const list = roster.filter(person => person.group === group.id).sort(compareNames);
   if (!list.length) continue;
   const names = list.map(p => p.zh + (p.graduated ? '（' + p.graduated + ' 届）' : ''));
   console.log(`${group.zh} ${list.length} 人　${names.join('、')}`);
