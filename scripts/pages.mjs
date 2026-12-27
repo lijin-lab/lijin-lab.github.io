@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = 'output/github-pages';
 const dist = resolve(root, output);
-const address = new URL(process.env.PAGES_URL || 'https://wcq0630.github.io/li-lab-website/');
+const address = new URL(process.env.PAGES_URL || 'https://lijin-lab.github.io/');
 const site = address.origin;
 const base = address.pathname.replace(/\/?$/, '/');
 const env = { ...process.env, SITE_URL: site, BASE_PATH: base };

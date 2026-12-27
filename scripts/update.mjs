@@ -35,7 +35,9 @@ function update() {
   }
   // Also retries a previously committed update if the network was unavailable.
   git('push', 'origin', 'main');
-  console.log('main 已同步到 GitHub。新提交会自动检查并发布，线上更新需要等部署完成。');
+  console.log('main 已同步到课题组仓库。新提交会自动检查并发布，线上更新需要等部署完成。');
+  console.log('官网 https://lijin-lab.github.io/');
+  console.log('发布进度 https://github.com/lijin-lab/lijin-lab.github.io/actions/workflows/pages.yml');
   const left = read('-c', 'core.quotePath=false', 'status', '--short');
   if (left) console.log('以下文件未自动发布，如需同步请通过 Git 单独提交。\n' + left);
 }
