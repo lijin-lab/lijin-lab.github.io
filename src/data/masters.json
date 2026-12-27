@@ -10,7 +10,7 @@
   { "entryYear": 2025, "zh": "邹大宇", "en": "Dayu Zou", "slug": "dayu-zou", "photo": "zdy.jpg" },
   { "entryYear": 2025, "zh": "刘禹希", "en": "Yuxi Liu", "slug": "yuxi-liu", "photo": "lyx.jpg" },
   { "entryYear": 2025, "zh": "郭婷婷", "en": "Tingting Guo", "slug": "tingting-guo", "photo": "gtt.jpg" },
-  { "entryYear": 2025, "zh": "吉家宏", "en": "Jiahong Ji", "slug": "jiahong-ji",
+  { "entryYear": 2025, "zh": "吉家宏", "en": "Jiahong Ji", "slug": "jiahong-ji", "photo": "jjh.jpg", "photoPosition": "left", "photoZoom": 1.46,
     "focus": {
       "zh": "研究课题：医学影像与多组学数据融合分析，重点关注慢性肾病等复杂疾病的分子机制、疾病异质性及精准分层研究，利用MRI、病理影像、空间转录组和单细胞组学等多模态数据探索疾病进展规律与潜在治疗靶点。",
       "en": "Research focus: Medical imaging and multi-omics data fusion, with emphasis on molecular mechanisms, disease heterogeneity, and precision stratification in complex diseases such as chronic kidney disease. The work integrates MRI, pathology images, spatial transcriptomics, and single-cell omics to investigate disease progression and potential therapeutic targets."
