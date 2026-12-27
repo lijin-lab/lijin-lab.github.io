@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import Paper from '../../components/Paper.astro';
-import { members } from '../../data/members';
+import { byName, members } from '../../data/members';
 import { publications } from '../../data/publications';
 import { research, site } from '../../data/lab';
 import { languagePaths, url, type Lang } from '../../lib/site';
@@ -22,7 +22,7 @@ const sections = research.map(area => ({
     const member = members.find(item => item.slug === slug);
     if (!member) throw new Error('Unknown member in ' + area.id + ': ' + slug);
     return member;
-  }),
+  }).sort(byName),
 }));
 ---
 <Layout route="research" {lang}>

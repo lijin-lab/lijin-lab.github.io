@@ -1,10 +1,10 @@
 [
-  { "entryYear": 2026, "zh": "华培杰", "en": "Peijie Hua", "slug": "peijie-hua" },
+  { "entryYear": 2026, "zh": "华培杰", "en": "Peijie Hua", "slug": "peijie-hua", "photo": "hpj.jpg" },
   { "entryYear": 2026, "zh": "郑远婷", "en": "Yuanting Zheng", "slug": "yuanting-zheng" },
-  { "entryYear": 2026, "zh": "胥辰斐", "en": "Chenfei Xu", "slug": "chenfei-xu" },
-  { "entryYear": 2026, "zh": "马飞", "en": "Fei Ma", "slug": "fei-ma" },
-  { "entryYear": 2026, "zh": "解林鑫", "en": "Linxin Xie", "slug": "linxin-xie" },
-  { "entryYear": 2026, "zh": "张佳莹", "en": "Jiaying Zhang", "slug": "jiaying-zhang" },
+  { "entryYear": 2026, "zh": "胥辰斐", "en": "Chenfei Xu", "slug": "chenfei-xu", "photo": "xcf.jpg" },
+  { "entryYear": 2026, "zh": "马飞", "en": "Fei Ma", "slug": "fei-ma", "photo": "mf.jpg" },
+  { "entryYear": 2026, "zh": "解林鑫", "en": "Linxin Xie", "slug": "linxin-xie", "photo": "xlx.jpg" },
+  { "entryYear": 2026, "zh": "张佳莹", "en": "Jiaying Zhang", "slug": "jiaying-zhang", "photo": "zjy.jpg" },
 
   { "entryYear": 2025, "zh": "谢欣宜", "en": "Xinyi Xie", "slug": "xinyi-xie", "photo": "xxy.jpg" },
   { "entryYear": 2025, "zh": "邹大宇", "en": "Dayu Zou", "slug": "dayu-zou", "photo": "zdy.jpg" },

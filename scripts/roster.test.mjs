@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { academicYear, chinaMonth, masterStatus, summary } from '../src/lib/roster.ts';
+import { academicYear, chinaMonth, comparePinyin, masterStatus, summary } from '../src/lib/roster.ts';
+
+test('按姓氏拼音排序，同姓再按名字排序，沿用多音字姓氏的实际拼法', () => {
+  const names = ['Chenfei Xu', 'Xinyi Xie', 'Linxin Xie', 'Peijie Hua', 'Fei Ma', 'Jiaying Zhang'];
+  assert.deepEqual(names.sort(comparePinyin), [
+    'Peijie Hua', 'Fei Ma', 'Linxin Xie', 'Xinyi Xie', 'Chenfei Xu', 'Jiaying Zhang',
+  ]);
+});
 
 test('北京时间进入九月才升年级，元旦不变', () => {
   const before = chinaMonth(new Date('2026-08-31T15:59:59Z'));

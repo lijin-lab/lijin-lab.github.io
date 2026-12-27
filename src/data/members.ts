@@ -6,7 +6,7 @@ import gsn from '../assets/images/members/gsn.jpg';
 import czx from '../assets/images/members/czx.jpg';
 import cm from '../assets/images/members/cm.jpg';
 import masters from './masters.json';
-import { chinaMonth, masterStatus, type Group, type Study } from '../lib/roster';
+import { chinaMonth, comparePinyin, masterStatus, type Group, type Study } from '../lib/roster';
 
 export type Member = {
   slug: string;
@@ -38,7 +38,7 @@ function master(record: Study & { zh: string; en: string; slug: string; photo?: 
   };
 }
 
-export const members: Member[] = [
+const records: Member[] = [
   {
     slug: 'jin-li',
     group: 'faculty',
@@ -138,6 +138,11 @@ export const members: Member[] = [
   },
 ];
 
+export function byName(a: Member, b: Member) {
+  return comparePinyin(a.name.en, b.name.en);
+}
+
+export const members = records.sort(byName);
 const slugs = new Set<string>();
 for (const member of members) {
   if (!member.name.zh.trim() || !member.name.en.trim() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(member.slug) || slugs.has(member.slug)) {

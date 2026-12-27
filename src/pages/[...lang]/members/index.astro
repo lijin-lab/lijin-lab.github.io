@@ -4,7 +4,7 @@ import PageHeading from '../../../components/PageHeading.astro';
 import Portrait from '../../../components/Portrait.astro';
 import Icon from '../../../components/Icon.astro';
 import { members, rosterMonth } from '../../../data/members';
-import { groups, summary } from '../../../lib/roster';
+import { groups, summary, surnameFirst } from '../../../lib/roster';
 import { languagePaths, url, type Lang } from '../../../lib/site';
 
 export function getStaticPaths() { return languagePaths() }
@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const sections = groups.map(group => ({
   ...group,
-  people: members.filter(m => m.group === group.id).sort((a,b) => (b.graduated ?? 0) - (a.graduated ?? 0)),
+  people: members.filter(m => m.group === group.id),
 }));
 const intro = summary(members.map(m => m.group), rosterMonth, lang);
 const description = zh ? '课题组教师、博士研究生、硕士研究生及历届校友名录。' : 'Faculty, PhD students, master’s students and alumni.';
@@ -49,7 +49,8 @@ const placeholder = zh ? '姓名、拼音或年份' : 'Name or year';
           {group.people.map(member => (
             <a class:list={['person', { 'text-only': !member.photo }]} id={'member-' + member.slug} href={url(lang,'members',member.slug)}
                data-study={member.study && JSON.stringify(member.study)}
-               data-names={member.name.zh + ' ' + member.name.en + ' ' + member.slug.split('-').reverse().join(' ')}>
+               data-order={members.indexOf(member)}
+               data-names={member.name.zh + ' ' + member.name.en + ' ' + surnameFirst(member.name.en)}>
               {member.photo && <Portrait {member} small={group.id !== 'faculty'}/>}
               <div>
                 <h3>{member.name[lang]}</h3>

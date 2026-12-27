@@ -15,8 +15,8 @@ export function setupDirectory() {
   const directories = new Map(sections.map(s => [s.dataset.group, s.querySelector('.directory')!]));
   const people = Array.from(document.querySelectorAll<HTMLAnchorElement>('.person'), link => ({
     link, group: link.closest<HTMLElement>('section')!.dataset.group as Group,
-    names: normalize(link.dataset.names!), years: '', graduated: 0,
-  }));
+    names: normalize(link.dataset.names!), years: '',
+  })).sort((a, b) => Number(a.link.dataset.order) - Number(b.link.dataset.order));
 
   function render(query: URLSearchParams) {
     let group = groupFrom(query);
@@ -62,16 +62,14 @@ export function setupDirectory() {
       if (!person.link.dataset.study) continue;
       const status = studyStatus(person.link, month);
       person.group = status.group;
-      person.graduated = status.graduated ?? 0;
       person.years = status.entryYear + '级 ' + (status.graduated ? status.graduated + '届' : '');
       person.link.querySelector('.study-role')!.textContent = status.role[lang];
       const year = directories.get(person.group)!.parentElement!.querySelector('small');
       if (year) year.textContent = status.entryYear + (lang === 'zh' ? ' 级硕士研究生' : ' cohort');
     }
     // Move the existing anchors only when their placement has changed since the build.
-    const sorted = people.slice().sort((a, b) => b.graduated - a.graduated);
     for (const [id, directory] of directories) {
-      const links = sorted.filter(p => p.group === id).map(p => p.link);
+      const links = people.filter(p => p.group === id).map(p => p.link);
       if (links.some((link, i) => directory.children[i] !== link)) directory.replaceChildren(...links);
     }
     document.querySelector('.summary')!.textContent = summary(people.map(p => p.group), month, lang);
