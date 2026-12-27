@@ -1,5 +1,7 @@
 # 李晋课题组 · LiJin Lab
 
+[中文官网](https://lijin-lab.github.io/) · [English](https://lijin-lab.github.io/en/) · [发布记录](https://github.com/lijin-lab/lijin-lab.github.io/actions/workflows/pages.yml)
+
 海南医科大学智能医学与技术学院课题组网站。Astro 为每种语言生成独立的静态页面。中文从 `/` 进入，英文从 `/en/` 进入。部署目录是 `dist/`。
 
 ## 最快发布更新
@@ -73,7 +75,7 @@ npm run roster -- 2027-09
 
 ## 自动部署
 
-`.github/workflows/pages.yml` 在 `main` 更新后用 Node.js 24 和 `npm ci` 安装依赖，执行 `npm run pages:build`。名册测试、类型检查、构建、链接和站点地图检查全部通过后，才把 `output/github-pages/` 发布到 GitHub Pages。无需手动提交生成文件。原有的 `gh-pages` 分支仅保留为旧版备份。
+`.github/workflows/pages.yml` 在 `main` 更新后用 Node.js 24 和 `npm ci` 安装依赖，执行 `npm run pages:build`。名册测试、类型检查、构建、链接和站点地图检查全部通过后，才把 `output/github-pages/` 发布到 GitHub Pages。无需手动提交生成文件。正式仓库为 `lijin-lab/lijin-lab.github.io`。本地发布命令使用 `origin/main`，无需维护生成文件分支。
 
 GitHub Actions 会从 Pages 设置中读取完整地址，并自动适配项目子目录和根域名。首次在新仓库启用时，在 Settings → Pages 选择 GitHub Actions，并允许 `main` 部署到 `github-pages` 环境。可以在工作流页点击 Run workflow 重新发布。本地测试其他域名时，可设置 `PAGES_URL` 为完整网址后执行 `npm run pages:build`。
 
@@ -81,7 +83,7 @@ GitHub Actions 会从 Pages 设置中读取完整地址，并自动适配项目�
 
 若学校提供独立静态托管，设置 `SITE_URL` 为学校分配的 HTTPS 站点源地址，`BASE_PATH` 设为实际目录（独立子域名用 `/`），运行 `npm run verify` 后上传 `dist/` 的内容。若学校允许继续在 GitHub Pages 托管，配置好 DNS 与 Pages 的 Custom domain 后重新运行工作流，复查中英文链接和站点地图。
 
-默认部署到域名根目录。若部署在 GitHub Pages 项目路径下，构建时设置 `BASE_PATH=/li-lab-website/`。设置 `SITE_URL` 为实际站点的协议与域名即可生成站点地图、规范地址和语言版本链接。Vercel 环境也可读取 `VERCEL_PROJECT_PRODUCTION_URL`。未配置域名时不生成指向占位域名的站点地图。
+本站部署在组织域名根目录，`BASE_PATH` 为 `/`。设置 `SITE_URL` 为实际站点的协议与域名即可生成站点地图、规范地址和语言版本链接。Vercel 环境也可读取 `VERCEL_PROJECT_PRODUCTION_URL`。未配置域名时不生成指向占位域名的站点地图。
 
 发布前可在手机上按以下路径复查。
 
