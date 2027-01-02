@@ -23,6 +23,7 @@ export type Member = {
   photo?: ImageMetadata;
   photoPosition?: string;
   photoZoom?: number;
+  photoOrigin?: string;
 };
 
 const portraits = import.meta.glob<ImageMetadata>('../assets/images/members/*.{png,jpg,jpeg,webp}', {
@@ -30,16 +31,17 @@ const portraits = import.meta.glob<ImageMetadata>('../assets/images/members/*.{p
 });
 export const rosterMonth = chinaMonth();
 
-type MasterRecord = Study & Pick<Member, 'slug' | 'focus' | 'destination' | 'photoPosition' | 'photoZoom'> &
+type MasterRecord = Study & Pick<Member, 'slug' | 'focus' | 'destination' | 'photoPosition' | 'photoZoom' | 'photoOrigin'> &
   MemberName & { photo?: string };
 
 function master(record: MasterRecord): Member {
-  const { zh, en, initials, slug, entryYear, graduation, focus, destination, photoPosition, photoZoom } = record;
+  const { zh, en, initials, slug, entryYear, graduation, focus, destination } = record;
+  const { photoPosition, photoZoom, photoOrigin } = record;
   const study = { entryYear, graduation };
   const photo = record.photo ? portraits['../assets/images/members/' + record.photo] : undefined;
   if (record.photo && !photo) throw new Error(zh + ' 的照片不存在 ' + record.photo);
   return {
-    name: { zh, en, initials }, slug, photo, photoPosition, photoZoom, study, focus, destination,
+    name: { zh, en, initials }, slug, photo, photoPosition, photoZoom, photoOrigin, study, focus, destination,
     ...masterStatus(study, rosterMonth),
   };
 }

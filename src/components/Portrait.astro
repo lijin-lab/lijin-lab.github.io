@@ -4,6 +4,12 @@ import type { Member } from '../data/members';
 interface Props { member: Member; large?: boolean; small?: boolean }
 const { member, large = false, small = false } = Astro.props;
 const width = large ? 780 : 480;
+const zoom = member.photoZoom ?? 1;
+// CSS transforms don't affect the browser's choice of responsive image.
+const [breakpoint, mobileVw, desktopPx] = large ? [700, 60, 335] : small ? [740, 42, 125] : [740, 28, 165];
+const sizes = `(max-width: ${breakpoint}px) ${Math.ceil(mobileVw * zoom)}vw, ${Math.ceil(desktopPx * zoom)}px`;
+const widths = large ? [320, 480, 780] : [160, 240, 320, 480];
+if (!large && zoom > 1) widths.push(780);
 const crop = member.photoPosition
   ? { height: width * 5 / 4, fit: 'cover' as const, position: member.photoPosition }
   : {};
@@ -12,13 +18,13 @@ const crop = member.photoPosition
   <div class="frame">
     <Image
       src={member.photo}
-      style={member.photoZoom ? { transform: `scale(${member.photoZoom})`, transformOrigin: '33% 30%' } : undefined}
+      style={zoom !== 1 ? { transform: `scale(${zoom})`, transformOrigin: member.photoOrigin ?? '33% 30%' } : undefined}
       alt=""
       class:list={['portrait', { large }]}
       width={width}
       {...crop}
-      widths={large ? [320, 480, 780] : [160, 240, 320, 480]}
-      sizes={large ? '(max-width: 700px) 60vw, 335px' : small ? '(max-width: 740px) 42vw, 125px' : '(max-width: 740px) 28vw, 165px'}
+      widths={widths}
+      sizes={sizes}
       priority={large}
       quality={84}
     />

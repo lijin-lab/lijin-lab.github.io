@@ -1,7 +1,7 @@
 [
   { "entryYear": 2026, "zh": "华培杰", "en": "Peijie Hua", "slug": "peijie-hua", "photo": "hpj.jpg" },
   { "entryYear": 2026, "zh": "郑远婷", "en": "Yuanting Zheng", "slug": "yuanting-zheng" },
-  { "entryYear": 2026, "zh": "胥辰斐", "en": "Chenfei Xu", "slug": "chenfei-xu", "photo": "xcf.jpg" },
+  { "entryYear": 2026, "zh": "胥辰斐", "en": "Chenfei Xu", "slug": "chenfei-xu", "photo": "xcf.jpg", "photoZoom": 1.56, "photoOrigin": "77% 61%" },
   { "entryYear": 2026, "zh": "马飞", "en": "Fei Ma", "slug": "fei-ma", "photo": "mf.jpg" },
   { "entryYear": 2026, "zh": "解林鑫", "en": "Linxin Xie", "slug": "linxin-xie", "photo": "xlx.jpg" },
   { "entryYear": 2026, "zh": "张佳莹", "en": "Jiaying Zhang", "slug": "jiaying-zhang", "photo": "zjy.jpg" },

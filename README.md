@@ -98,6 +98,6 @@ GitHub Actions 会从 Pages 设置中读取完整地址，并自动适配项目�
 
 ## 本次内容核对
 
-按名册统计教师、博士和硕士人数。未填写研究方向的成员保留个人页，省略旧版统一的待补文案。没有照片时使用文字名录。横向照片可以设置 `"photoPosition": "left"` 或 `"photoPosition": "right"`，生成靠左或靠右的 4∶5 竖版头像。可用 `photoZoom` 调整显示放大倍数，原图不变。未使用的旧照片保存在本地 `src/assets/originals/members/`，不随网站发布。
+按名册统计教师、博士和硕士人数。未填写研究方向的成员保留个人页，省略旧版统一的待补文案。没有照片时使用文字名录。横向照片可以设置 `"photoPosition": "left"` 或 `"photoPosition": "right"`，生成靠左或靠右的 4∶5 竖版头像。可用 `photoZoom` 调整放大倍数，用 `photoOrigin` 指定放大中心，例如 `"77% 61%"` 表示从左向右 77%、从上向下 61%。这两项只影响网页取景，原图不变。未使用的旧照片保存在本地 `src/assets/originals/members/`，不随网站发布。
 
 原先指向期刊主页或搜索页的四条记录已改为 DOI 直达链接。书目核对来源为 [Current Bioinformatics](https://www.benthamscience.com/article/149389)、[JITC 2024 年 2 月](https://pubmed.ncbi.nlm.nih.gov/38418394/)、[JITC 2024 年 11 月](https://pubmed.ncbi.nlm.nih.gov/39581706/) 和 [Frontiers in Molecular Biosciences](https://pubmed.ncbi.nlm.nih.gov/35419410/)。MK-NMF 归入首次在线发表的 2025 年，同时列出 2026 年卷期。另补全了 [IEEE 论文署名](https://pubmed.ncbi.nlm.nih.gov/29994279/) 和 [Journal of Cloud Computing 卷期](https://link.springer.com/article/10.1186/s13677-024-00612-0)。
